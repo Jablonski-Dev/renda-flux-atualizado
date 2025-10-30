@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento com Catacoins</title>
+  <link rel="stylesheet" href="catacoins.css">
+</head>
+<body>
+  <div class="catacoins-container">
+    <h2>Pagamento com Catacoins</h2>
+    <p id="valorCatacoins"></p>
+    <p>Ao confirmar, suas moedas serão descontadas automaticamente.</p>
+    <button id="confirmar">Confirmar pagamento</button>
+  </div>
+
+  <script>
+    const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+    let total = 0;
+    carrinho.forEach(item => total += item.preco * item.quantidade);
+    document.getElementById("valorCatacoins").textContent = `Total: ${total} 🪙`;
+
+    document.getElementById("confirmar").addEventListener("click", () => {
+      let saldo = 100; // Exemplo: saldo atual do usuário
+      if (saldo < total) {
+        alert("Saldo insuficiente em Catacoins!");
+      } else {
+        saldo -= total;
+        alert(`Pagamento concluído! Novo saldo: ${saldo} 🪙`);
+        window.location.href = "obriagdo.html";
+      }
+    });
+  </script>
+</body>
+</html>

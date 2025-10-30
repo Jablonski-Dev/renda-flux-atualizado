@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu</title>
+  <link rel="stylesheet" href="perfil.css" />
+  <link rel="stylesheet" href="global.css" />
+</head>
+<body>
+  <header>
+    <div class="header">
+      <div class="logo">
+        <a href="index2.html">Renda<span>Flux</span></a>
+      </div>
+      <nav class="nav">
+        <ul class="menu">
+          <li class="dropdown">
+            <a href="#">Cursos ▾</a>
+            <ul class="submenu">
+              <li><a href="banho-e-tosa.html">Banho e Tosa Personalizado</a></li>
+              <li><a href="cabeleleiro.html">Cabeleireiro</a></li>
+              <li><a href="croche.html">Crochê</a></li>
+              <li><a href="confeitaria.html">Confeitaria</a></li>
+              <li><a href="costureira.html">Costura</a></li>
+              <li><a href="culinaria.html">Culinária</a></li>
+              <li><a href="maquiagem.html">Maquiagem</a></li>
+              <li><a href="manicure.html">Manicure e Pedicure</a></li>
+              <li><a href="servicos.html">Serviços Gerais</a></li>
+            </ul>
+          </li>
+          <li><a href="concluidos.html">Concluidos</a></li>
+          <li><a href="ajuda.html">Ajuda</a></li>
+        </ul>
+      </nav>
+
+      <div class="search">
+        <input type="text" class="search" placeholder="Pesquisar o curso" />
+      </div>
+
+      <div>
+        <a href="loja.html" class="moeda"><img src="img/moeda.png" alt="moeda" height="50px"></a>
+      </div>
+
+      <div class="dinheiro">
+        <ul>
+          <li>R$100</li>
+        </ul>
+      </div>
+
+      <div>
+        <!-- 👇 Adicionei o id="fotoTopo" -->
+        <a href="perfil.html" class="profile">
+          <img id="fotoTopo" src="img/profile.png" alt="perfil" height="50px">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <hr class="linha">
+
+
+  <section>
+      <div class="container">
+        <h2>Meus Dados</h2>
+        <form class="dados-form" id="dadosForm">
+          <div class="profile-section">
+            <img id="fotoPreview" src="https://via.placeholder.com/120" alt="Foto do usuário">
+            <div class="field-group">
+              <label for="nomeCompleto">*Nome Completo:</label>
+              <input type="text" id="nomeCompleto" placeholder="nome" required>
+              <label for="fotoUpload">Foto: (600×600px)</label>
+              <input type="file" id="fotoUpload" accept="image/*">
+            </div>
+          </div>
+          <div class="input-group">
+            <div>
+              <label>CPF do Aluno:</label>
+              <input type="text" placeholder="CPF do usuário">
+            </div>
+            <div>
+              <label>Data de Nascimento:</label>
+              <input type="text" placeholder="00/00/00">
+            </div>
+          </div>
+          <div class="input-group">
+            <div>
+              <label>Telefone Fixo:</label>
+              <input type="text" placeholder="(00) 0000-0000">
+            </div>
+            <div>
+              <label>*Celular:</label>
+              <input type="text" placeholder="(00) 90000-0000" required>
+            </div>
+          </div>
+          <div class="input-group">
+            <div>
+              <label>*E-mail:</label>
+              <input type="email" required>
+            </div>
+            <div>
+              <label>Senha:</label>
+              <input type="password" placeholder="Senha de acesso">
+            </div>
+          </div>
+          <label>CEP:</label>
+          <input type="text" placeholder="00000-000">
+          <div class="input-group">
+            <div>
+              <label>Rua:</label>
+              <input type="text" placeholder="Ex. Rua Oeste">
+            </div>
+            <div>
+              <label>Número:</label>
+              <input type="text" placeholder="Ex. 200">
+            </div>
+          </div>
+          <div class="input-group">
+            <div>
+              <label>Bairro:</label>
+              <input type="text" placeholder="Ex. Centro">
+            </div>
+            <div>
+              <label>Cidade:</label>
+              <input type="text" placeholder="Ex. São Paulo">
+            </div>
+            <div>
+              <label>UF:</label>
+              <input type="text" placeholder="Ex. SP">
+            </div>
+          </div>
+          <label>Complemento:</label>
+          <input type="text" placeholder="Ex. ao lado da escola">
+          <button type="submit">Atualizar as informações</button>
+        </form>
+  </section>
+
+    <section>
+        <div class="comunidade-section">
+                <h2>Entre na nossa comunidade e em seus grupos</h2>
+                <img src="img/Comunidade RendaFlux.png" alt="comunidade" height="700px">
+            </div>
+    </section>
+
+    <div class="footer-bottom">
+        </div>
+
+        <div class="footer-embaixo">
+            <div class="footer-bottom-text">
+                <p><strong>Software de helpdesk <span>por Freshdesk</span></strong></p>
+            </div>
+
+
+  
+    <script src="perfil.js"></script>
+</body>
+</html>
+
+
+    

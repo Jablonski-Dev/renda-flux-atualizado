@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho de Compras</title>
+  <link rel="stylesheet" href="carrinho.css">
+</head>
+<body>
+  <header>
+    <div class="header">
+      <div class="logo">
+        <a href="index2.html">Renda<span>Flux</span></a>
+      </div>
+      <nav class="nav">
+        <ul class="menu">
+          <li class="dropdown">
+            <a href="#">Cursos <span class="seta">▾</span></a>
+            <ul class="submenu">
+              <li><a href="banho-e-tosa.html">Banho e Tosa Personalizado</a></li>
+              <li><a href="cabeleleiro.html">Cabeleireiro</a></li>
+              <li><a href="croche.html">Crochê</a></li>
+              <li><a href="confeitaria.html">Confeitaria</a></li>
+              <li><a href="costureira.html">Costura</a></li>
+              <li><a href="culinaria.html">Culinária</a></li>
+              <li><a href="maquiagem.html">Maquiagem</a></li>
+              <li><a href="manicure.html">Manicure e Pedicure</a></li>
+              <li><a href="servicos.html">Serviços Gerais</a></li>
+            </ul>
+          </li>
+          <li><a href="concluidos.html">Concluidos</a></li>
+          <li><a href="ajuda.html">Ajuda</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <input type="text" class="search" placeholder="Pesquisar o curso" />
+      </div>
+
+      <div>
+        <a href="#" class="moeda"><img src="img/moeda.png" alt="moeda" height="50px"></a>
+      </div>
+
+      <div class="dinheiro">
+        <ul>
+          <li>R$100</li>
+        </ul>
+      </div>
+
+      <div>
+        <a href="perfil.html" class="profile"><img src="img/profile.png" alt="perfil" height="50px"></a>
+      </div>
+    </div>
+  </header>
+
+  <hr class="linha">
+
+  <main class="container">
+    <section class="loja-container">
+    <header class="loja-header">
+      <aside class="carrinho">
+        <div class="icone-carrinho">🛒</div>
+        <h2>Carrinho</h2>
+      </aside>
+    </header>
+
+  <main class="container-carrinho">
+    <div id="lista-carrinho"></div>
+
+    <h2 id="total"></h2>
+
+    <div class="acoes">
+      <button id="voltar">← Voltar</button>
+      <button id="finalizar">Finalizar Pedido</button>
+    </div>
+  </main>
+
+  <script>
+  const lista = document.getElementById("lista-carrinho");
+  const voltar = document.getElementById("voltar");
+  const finalizar = document.getElementById("finalizar");
+  const totalElement = document.getElementById("total");
+
+  let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+  function renderCarrinho() {
+    lista.innerHTML = "";
+
+    if (carrinho.length === 0) {
+      lista.innerHTML = "<p>Seu carrinho está vazio.</p>";
+      totalElement.textContent = "";
+      return;
+    }
+
+    let total = 0;
+
+    carrinho.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.classList.add("item");
+
+      const subtotal = item.preco * item.quantidade;
+      total += subtotal;
+
+      div.innerHTML = `
+        <span class="nome">${item.nome}</span>
+        <input type="number" min="1" value="${item.quantidade}" class="quantidade" data-index="${index}">
+        <span class="preco">${subtotal} 🪙</span>
+        <button class="excluir" data-index="${index}">🗑️</button>
+      `;
+
+      lista.appendChild(div);
+    });
+
+    totalElement.textContent = `Total: ${total} 🪙`;
+  }
+
+  // Excluir item
+  lista.addEventListener("click", (e) => {
+    if (e.target.classList.contains("excluir")) {
+      const index = e.target.dataset.index;
+      carrinho.splice(index, 1);
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      renderCarrinho();
+    }
+  });
+
+  // Editar quantidade
+  lista.addEventListener("change", (e) => {
+    if (e.target.classList.contains("quantidade")) {
+      const index = e.target.dataset.index;
+      carrinho[index].quantidade = parseInt(e.target.value);
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      renderCarrinho();
+    }
+  });
+
+  // Voltar
+  voltar.addEventListener("click", () => {
+    window.location.href = "loja.html";
+  });
+
+  finalizar.addEventListener("click", () => {
+  if (carrinho.length === 0) {
+    alert("Seu carrinho está vazio!");
+    return;
+  }
+  // Salva o carrinho atual e vai para a página de finalização
+  localStorage.setItem("carrinho", JSON.stringify(carrinho));
+  window.location.href = "finalizar.html";
+});
+
+
+
+  renderCarrinho();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Compra</title>
+  <link rel="stylesheet" href="finalizar.css">
+</head>
+<body>
+  <header>
+    <div class="header">
+      <div class="logo">
+        <a href="index2.html">Renda<span>Flux</span></a>
+      </div>
+      <nav class="nav">
+        <ul class="menu">
+          <li class="dropdown">
+            <a href="#">Cursos ▾</a>
+            <ul class="submenu">
+              <li><a href="banho-e-tosa.html">Banho e Tosa Personalizado</a></li>
+              <li><a href="cabeleleiro.html">Cabeleireiro</a></li>
+              <li><a href="croche.html">Crochê</a></li>
+              <li><a href="confeitaria.html">Confeitaria</a></li>
+              <li><a href="costureira.html">Costura</a></li>
+              <li><a href="culinaria.html">Culinária</a></li>
+              <li><a href="maquiagem.html">Maquiagem</a></li>
+              <li><a href="manicure.html">Manicure e Pedicure</a></li>
+              <li><a href="servicos.html">Serviços Gerais</a></li>
+            </ul>
+          </li>
+          <li><a href="certificado.html">Certificado</a></li>
+          <li><a href="ajuda.html">Ajuda</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <input type="text" class="search" placeholder="Pesquisar o curso" />
+      </div>
+
+      <div>
+        <a href="#" class="moeda"><img src="img/moeda.png" alt="moeda" height="50px"></a>
+      </div>
+
+      <div class="dinheiro">
+        <ul>
+          <li>R$100</li>
+        </ul>
+      </div>
+
+      <div>
+        <a href="perfil.html" class="profile"><img src="img/profile.png" alt="perfil" height="50px"></a>
+      </div>
+    </div>
+  </header>
+
+  <hr class="linha">
+
+  <main class="checkout-container">
+  <h1>Finalizar compra</h1>
+
+  <!-- Etapa 1 -->
+  <section class="checkout-section ativa" id="dados-pessoais">
+    <h2><span>1</span> Dados Pessoais</h2>
+    <div class="conteudo">
+  <div class="input-group">
+    <label for="email">E-mail</label>
+    <input type="email" id="email" name="email" placeholder="Digite seu e-mail" autocomplete="email">
+  </div>
+
+  <div class="input-row">
+    <div class="input-group">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" name="given-name" autocomplete="given-name" placeholder="Seu nome">
+    </div>
+    <div class="input-group">
+      <label for="sobrenome">Sobrenome</label>
+      <input type="text" id="sobrenome" name="family-name" autocomplete="family-name" placeholder="Seu sobrenome">
+    </div>
+  </div>
+
+  <div class="input-row">
+    <div class="input-group">
+      <label for="cpf">CPF</label>
+      <input type="text" id="cpf" name="cpf" placeholder="999.999.999-99" autocomplete="off" inputmode="numeric">
+    </div>
+    <div class="input-group">
+      <label for="telefone">Telefone</label>
+      <input type="tel" id="telefone" name="tel" placeholder="11 99999-9999" autocomplete="tel-national">
+    </div>
+  </div>
+
+  <button id="btn-entrega">Ir para entrega</button>
+</div>
+
+
+      
+  </section>
+
+  <!-- Etapa 2 -->
+  <section class="checkout-section desativado" id="entrega">
+    <h2><span>2</span> Entrega</h2>
+    <div class="conteudo">
+      <div class="input-group">
+        <label>Endereço</label>
+        <input type="text" id="endereco">
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label>Cidade</label>
+          <input type="text" id="cidade">
+        </div>
+        <div class="input-group">
+          <label>Estado</label>
+          <input type="text" id="estado">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>CEP</label>
+        <input type="text" id="cep"  placeholder="00000-000">
+      </div>
+
+      <button id="btn-pagamento">Ir para pagamento</button>
+    </div>
+  </section>
+
+  <!-- Etapa 3 -->
+  <section class="checkout-section desativado" id="pagamento">
+    <h2><span>3</span> Pagamento</h2>
+    <div class="conteudo">
+      <div class="input-group">
+        <label>Método de Pagamento</label>
+        <select id="metodo">
+          <option value="">Selecione</option>
+          <option value="pix">Pix</option>
+          <option value="cartao">Cartão</option>
+          <option value="catacoins">Catacoins</option>
+        </select>
+      </div>
+      <button id="finalizar">Finalizar Compra</button>
+    </div>
+  </section>
+</main>
+
+
+  <script>
+const btnEntrega = document.getElementById("btn-entrega");
+const btnPagamento = document.getElementById("btn-pagamento");
+const finalizar = document.getElementById("finalizar");
+
+const secaoPessoal = document.getElementById("dados-pessoais");
+const secaoEntrega = document.getElementById("entrega");
+const secaoPagamento = document.getElementById("pagamento");
+
+// --- Mostrar o total do carrinho ---
+const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+let totalCarrinho = 0;
+carrinho.forEach(item => totalCarrinho += item.preco * item.quantidade);
+
+// Adiciona o total no topo
+const titulo = document.querySelector(".checkout-container h1");
+const totalTopo = document.createElement("p");
+totalTopo.textContent = `Valor total: ${totalCarrinho} 🪙`;
+totalTopo.style.textAlign = "center";
+totalTopo.style.fontWeight = "bold";
+totalTopo.style.marginBottom = "1rem";
+titulo.insertAdjacentElement("afterend", totalTopo);
+
+// Etapa 1 → Etapa 2
+btnEntrega.addEventListener("click", () => {
+  const email = document.getElementById("email").value.trim();
+  const nome = document.getElementById("nome").value.trim();
+  const sobrenome = document.getElementById("sobrenome").value.trim();
+  const cpf = document.getElementById("cpf").value.trim();
+  const telefone = document.getElementById("telefone").value.trim();
+
+  if (!email || !nome || !sobrenome || !cpf || !telefone) {
+    alert("Preencha todos os dados pessoais antes de continuar!");
+    return;
+  }
+
+  secaoPessoal.classList.remove("ativa");
+  secaoPessoal.classList.add("desativado");
+  secaoEntrega.classList.remove("desativado");
+  secaoEntrega.classList.add("ativa");
+  window.scrollTo({ top: secaoEntrega.offsetTop - 20, behavior: 'smooth' });
+});
+
+// Etapa 2 → Etapa 3
+btnPagamento.addEventListener("click", () => {
+  const endereco = document.getElementById("endereco").value.trim();
+  const cidade = document.getElementById("cidade").value.trim();
+  const estado = document.getElementById("estado").value.trim();
+  const cep = document.getElementById("cep").value.trim();
+
+  if (!endereco || !cidade || !estado || !cep) {
+    alert("Preencha todos os dados de entrega antes de continuar!");
+    return;
+  }
+
+  secaoEntrega.classList.remove("ativa");
+  secaoEntrega.classList.add("desativado");
+  secaoPagamento.classList.remove("desativado");
+  secaoPagamento.classList.add("ativa");
+  window.scrollTo({ top: secaoPagamento.offsetTop - 20, behavior: 'smooth' });
+
+  // Mostra o total também na etapa 3
+  let totalPagamento = document.getElementById("total-pagamento");
+  if (!totalPagamento) {
+    totalPagamento = document.createElement("p");
+    totalPagamento.id = "total-pagamento";
+    totalPagamento.textContent = `Total a pagar: ${totalCarrinho} 🪙`;
+    totalPagamento.style.fontWeight = "bold";
+    totalPagamento.style.marginTop = "1rem";
+    secaoPagamento.querySelector(".conteudo").prepend(totalPagamento);
+  }
+});
+
+// Finalizar compra
+finalizar.addEventListener("click", () => {
+  const metodo = document.getElementById("metodo").value;
+  if (!metodo) {
+    alert("Selecione um método de pagamento!");
+    return;
+  }
+
+  // Salva o método escolhido
+  localStorage.setItem("metodoPagamento", metodo);
+
+  // Redireciona para a página correspondente
+  if (metodo === "pix") {
+    window.location.href = "pix.html";
+  } else if (metodo === "cartao") {
+    window.location.href = "cartao.html";
+  } else if (metodo === "catacoins") {
+    window.location.href = "catacoins.html";
+  }
+});
+</script>
+
+
+</body>
+</html>
+

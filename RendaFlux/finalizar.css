@@ -1,0 +1,327 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+}
+
+.header {
+  background-color: #051C6F;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.logo a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo span {
+  color: gold;
+}
+
+.nav .menu {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.5rem;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  background-color: #fff;
+  color: #051C6F;
+  border-radius: 4px;
+}
+
+.menu a.ativado {
+  background-color: #051C6F;
+  color: gold;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.menu .dropdown {
+  position: relative;
+}
+
+.submenu {
+  position: absolute;
+  top: 90%;
+  left: 0;
+  background-color: #051C6F;
+  padding: 1rem;
+  min-width: 220px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+  z-index: 999;
+  flex-direction: column;
+  border-radius: 6px;
+
+  /* Animação inicial */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease, visibility 0s linear 0.3s;
+}
+
+/* Aparecendo */
+.dropdown:hover .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+/* Remove qualquer bolinha */
+.submenu,
+.submenu ul,
+.submenu li {
+  list-style: none;
+}
+
+/* Estilo dos itens */
+.submenu li {
+  margin-bottom: 0.75rem;
+}
+
+.submenu li:last-child {
+  margin-bottom: 0;
+}
+
+.submenu a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.3rem 0;
+  display: block;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hover nos itens */
+.submenu a:hover {
+  background-color: #fff;
+  color: #051C6F;
+}
+
+.seta {
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform 0.3s ease;
+  color: inherit;
+}
+
+.dropdown:hover > a .seta {
+  transform: rotate(180deg);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.actions img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.moeda {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 1rem;
+  margin: 0px -20px;
+}
+
+.dinheiro li{
+  text-decoration: none;
+  font-size: large;
+  font-size: 22px;
+  list-style: none;
+  padding: 10px 10px;
+  margin-right: 10px;
+}
+
+.profile{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+ 
+.search {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: none;
+  width: 600px;
+}
+
+.linha {
+  height: 15px;
+  background-color: yellow;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+
+
+
+/* CONTAINER PRINCIPAL */
+.checkout-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  background-color: #F5F5F5;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.checkout-container h1 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #051C6F;
+  text-align: center;
+}
+
+/* ETAPAS */
+.checkout-section {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.checkout-section h2 {
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #051C6F;
+}
+
+.checkout-section h2 span {
+  background-color: #051C6F;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+/* CAMPOS */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.8rem;
+  width: 100%;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  font-size: 0.85rem;
+}
+
+input, select {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+/* BOTÕES */
+button {
+  background-color: #051C6F;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.3s;
+  margin-top: 0.8rem;
+  display: block;
+  margin-left: auto;
+}
+
+button:hover {
+  background-color: #263a9b;
+}
+
+/* ESTADOS */
+.desativado {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ativa {
+  border: 2px solid #051C6F;
+  opacity: 1;
+}
+
+.desativado .conteudo {
+  display: none;
+}
+
+.ativa .conteudo {
+  display: block;
+}
+
+.desativado h2 {
+  opacity: 0.6;
+}
+
+.checkout-section {
+  cursor: pointer;
+}
+
+.checkout-section h2:hover {
+  opacity: 0.8;
+}
+
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  .checkout-container {
+    max-width: 90%;
+    padding: 1rem;
+  }
+  .input-row {
+    flex-direction: column;
+  }
+}
+

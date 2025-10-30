@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="refazer.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <img src="img/Logo-Renda.png" alt="Logo RendaFlux">
+            <ul>
+                <li>Aulas 100% gratuitas</li>
+                <li>Plataforma é fácil de utilizar</li>
+                <li>Venha ter negócios autônomos</li>
+                <li>Cursos, benefícios exclusivos, e muito mais!!</li>
+            </ul>
+        </div>
+
+        <div class="right">
+            <div class="form-container" id="form-container">
+                <div class="input-senha">
+                    <label for="nova-senha">Nova senha</label>
+                    <input type="password" id="nova-senha" placeholder="Nova senha" required>
+                </div>
+
+                <div class="input-senha">
+                    <label for="confirma-senha">Confirme a senha</label>
+                    <input type="password" id="confirma-senha" placeholder="Confirme a senha" required>
+                </div>
+
+                <div class="login-actions">
+                    <button class="btn-login" type="button" onclick="confirmarSenha()">Confirmar</button>
+                </div>
+            </div>
+
+            <div class="mensagem-sucesso" id="mensagem-sucesso">
+                <h2>Senha recuperada!</h2>
+                <a href="login.html" class="btn-voltar">Voltar ao Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function confirmarSenha() {
+            const nova = document.getElementById('nova-senha').value;
+            const confirma = document.getElementById('confirma-senha').value;
+
+            if (nova === "" || confirma === "") {
+                alert("Preencha todos os campos.");
+                return;
+            }
+            if (nova !== confirma) {
+                alert("As senhas não coincidem.");
+                return;
+            }
+
+            // Esconde o formulário e mostra a mensagem de sucesso
+            document.getElementById('form-container').style.display = "none";
+            document.getElementById('mensagem-sucesso').style.display = "block";
+        }
+    </script>
+</body>
+</html>

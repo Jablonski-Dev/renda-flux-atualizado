@@ -1,0 +1,40 @@
+/* ====== PERFIL FLUTUANTE ====== */
+.profile-popup {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  border-radius: 50px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  padding: 8px 16px;
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+.profile-popup img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-popup h4 {
+  color: #051C6F;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-popup button {
+  background: none;
+  border: none;
+  color: #051C6F;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.profile-popup button:hover {
+  color: #0c2e9e;
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços gerais</title>
+    <link rel="stylesheet" href="cursos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <header>
+    <div class="header">
+      <div class="logo">
+        <a href="index2.html">Renda<span>Flux</span></a>
+      </div>
+      <nav class="nav">
+        <ul class="menu">
+          <li class="dropdown">
+            <a href="#">Cursos <span class="seta">▾</span></a>
+            <ul class="submenu">
+              <li><a href="banho-e-tosa.html">Banho e Tosa Personalizado</a></li>
+              <li><a href="cabeleleiro.html">Cabeleireiro</a></li>
+              <li><a href="croche.html">Crochê</a></li>
+              <li><a href="confeitaria.html">Confeitaria</a></li>
+              <li><a href="costureira.html">Costura</a></li>
+              <li><a href="culinaria.html">Culinária</a></li>
+              <li><a href="maquiagem.html">Maquiagem</a></li>
+              <li><a href="manicure.html">Manicure e Pedicure</a></li>
+              <li><a href="servicos.html" class="ativado">Serviços Gerais</a></li>
+            </ul>
+          </li>
+          <li><a href="concluidos.html">Concluidos</a></li>
+          <li><a href="ajuda.html">Ajuda</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <input type="text" class="search" placeholder="Pesquisar o curso" />
+      </div>
+
+      <div>
+        <a href="loja.html" class="moeda"><img src="img/moeda.png" alt="moeda" height="50px"></a>
+      </div>
+
+      <div class="dinheiro">
+        <ul>
+          <li>R$100</li>
+        </ul>
+      </div>
+
+      <div>
+        <a href="perfil.html" class="profile"><img src="img/profile.png" alt="perfil" height="50px"></a>
+      </div>
+    </div>
+  </header>
+
+  <hr class="linha">
+
+  <main>
+    <section class="topo">
+      <div class="container">
+      <div class="infos">
+        <h1>
+          Curso de <br><h2>Serviços gerais</h2>
+        </h1>
+        <p>
+          Adquira habilidades essenciais para o mercado de trabalho! O curso de Serviços Gerais da RendaFlux aborda técnicas de limpeza, organização e manutenção de ambientes. Ideal para quem busca oportunidades em empresas, hotéis e residências!  
+
+        </p>
+        <h2>
+          Carga horaria 10 horas
+        </h2>
+        
+        <p>
+          <span>Observação importante:</span> A carga horária estimada deste curso foi estabelecida com base na duração das videoaulas, no tempo previsto para a leitura dos materiais didáticos, na realização de atividades, em pesquisas complementares, na dedicação à avaliação final e na revisão do conteúdo, seguindo a metodologia educacional adotada.
+        </p>
+      </div>
+
+    <div class="card">
+      <img src="img/serviços gerais.jpg" alt="Curso de serviços gerais">
+      <div class="card-content">
+        <a href="servicos-cont.html" class="btn">Acessar curso</a>
+        <h4>Esse curso inclui:</h4>
+        <ul>
+          <li><i class="fa-solid fa-clock"></i>Carga horária de 40 horas</li>
+          <hr>
+          <li><i class="fa-solid fa-play"></i>
+          35 Aulas</li>
+          <hr>
+          <li><i class="fa-solid fa-tablet-screen-button"></i>Acesso no celular e tablet</li>
+          <hr>
+          <li><i class="fa-regular fa-file-lines"></i>Certificado Gratuito</li>
+        </ul>
+
+        <div class="segments">
+          <h3>Segmentos:</h3><br>
+          <p>
+            - Serviços gerais<br>
+            - Profissionalizante
+          </p>
+        </div>
+
+        <div class="share">
+          <span>#Compartilhe:</span><br>
+          <div class="social-icons">
+            <ul>
+              <li><a href="#"><i class="fab fa-facebook"></i></a></li>
+              <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+              <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+              <li><a href="#"><i class="fab fa-whatsapp"></i></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+  </div>
+  </div>
+    </section>
+
+    <section class="video">
+        <div class="video-item">
+          <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1l-7J3O-w7s?si=G_q1Bb8_RfhwgUu5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      
+
+    </section>
+    
+  </main>
+
+
+
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const nav = document.getElementById("nav");
+
+    hamburger.addEventListener("click", () => {
+      nav.classList.toggle("active");
+      const expanded = hamburger.getAttribute("aria-expanded") === "true";
+      hamburger.setAttribute("aria-expanded", !expanded);
+    });
+  </script>
+</body>
+</html>

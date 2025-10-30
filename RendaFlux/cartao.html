@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento com Cartão</title>
+  <link rel="stylesheet" href="cartao.css">
+</head>
+<body>
+  
+  <div class="cartao-container">
+    <h2>Pagamento com Cartão</h2>
+    <p id="valorCartao"></p>
+    <form id="formCartao">
+      <input type="text" placeholder="Número do cartão" required>
+      <input type="text" placeholder="Nome impresso no cartão" required>
+      <input type="text" placeholder="Validade (MM/AA)" required>
+      <input type="text" placeholder="CVV" required>
+      <button type="submit">Confirmar pagamento</button>
+    </form>
+  </div>
+
+  <script>
+    const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+    let total = 0;
+    carrinho.forEach(item => total += item.preco * item.quantidade);
+    document.getElementById("valorCartao").textContent = `Total a pagar: ${total} 🪙`;
+
+    document.getElementById("formCartao").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Pagamento aprovado!");
+      window.location.href = "obriagdo.html";
+    });
+  </script>
+</body>
+</html>

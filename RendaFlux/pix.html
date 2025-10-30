@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento via Pix</title>
+  <link rel="stylesheet" href="pix.css">
+</head>
+<body>
+  <div class="pix-container">
+    <h2>Pagamento via Pix</h2>
+    <p id="valorPix"></p>
+    <img src="img/qrcodepix.png" alt="QR Code Pix">
+    <p>Escaneie o QR Code para realizar o pagamento.</p>
+    <button onclick="window.location.href='obriagdo.html'">Já paguei</button>
+  </div>
+
+  <script>
+    const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+    let total = 0;
+    carrinho.forEach(item => total += item.preco * item.quantidade);
+    document.getElementById("valorPix").textContent = `Total a pagar: ${total} 🪙`;
+  </script>
+</body>
+</html>

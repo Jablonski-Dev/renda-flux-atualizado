@@ -1,0 +1,178 @@
+ * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      background-color: #f2f2f2;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .left {
+      flex:1;
+      background-color: #051C6F;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .left img {
+      width: 200px;
+      margin-bottom: 2rem;
+    }
+
+    .left h1 {
+      margin-bottom: 2rem;
+      font-size: 1.5rem;
+    }
+
+    .left ul {
+      list-style: none;
+    }
+
+    .left li {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .left li::before {
+      content: '✔';
+      color: #FFD700;
+      margin-right: 10px;
+    }
+
+    .right {
+      flex: 2;
+      background-color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-container {
+      width: 80%;
+      max-width: 400px;
+    }
+
+    .form-container h2 {
+      color: #051C6F;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    
+    .input-senha {
+  position: relative;
+}
+
+.input-senha input {
+  width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+}
+
+.input-senha button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+
+    .login-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-login {
+      background-color: #051C6F;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .link-pequeno {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .link-pequeno a {
+      color: #051C6F;
+      text-decoration: none;
+    }
+
+    .cadastro {
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .cadastro a {
+      color: red;
+      text-decoration: none;
+    }
+
+    .ou {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .ou::before,
+    .ou::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #ccc;
+    }
+
+    .ou span {
+      margin: 0 10px;
+      color: #999;
+    }
+
+    .btn-google {
+      width: 100%;
+      padding: 10px;
+      background-color: #DB4437;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }

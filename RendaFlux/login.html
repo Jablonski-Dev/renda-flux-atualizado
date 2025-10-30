@@ -1,0 +1,91 @@
+
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <img src="img/Logo-Renda.png" alt="Logo RendaFlux">
+            <ul>
+                <li>Aulas 100% gratuitas</li>
+                <li>Plataforma é fácil de utilizar</li>
+                <li>Venha ter negócios autônomos</li>
+                <li>Cursos, benefícios exclusivos, e muito mais!!</li>
+            </ul>
+        </div>
+
+        <div class="right">
+            <div class="form-container">
+                <h2>Faça Login para acessar seus cursos</h2>
+                <label for="email">Endereço de e-mail</label>
+                <input type="email" id="email" placeholder="E-mail" required>
+
+                <div class="input-senha">
+                <label for="email">Senha</label>
+                    <input type="password" id="senha" placeholder="********" required>
+                    <button type="button" onclick="toggleSenha()">👁️</button>
+                </div>
+
+                <div class="login-actions">
+                    <!-- link para página de redefinição -->
+                    <span class="link-pequeno">
+                        <a href="refazerS.html">Não lembra a senha? Clique aqui.</a>
+                    </span>
+                    <a class="btn-login" type="submit" href="index2.html">Entrar</a>
+                </div>
+
+                <p class="cadastro">
+                    Não tem conta? <a href="matricula.html">Clique aqui para se Cadastrar</a>
+                </p>
+
+                <div class="ou"><span>OU</span></div>
+
+                <!-- botão google com evento -->
+                <button class="btn-google" type="button" onclick="loginComGoogle()">
+                    <span>G</span> ENTRAR COM O GOOGLE
+                </button>
+            </div>
+        </div>
+    </div>
+  
+    <script>
+        function toggleSenha() {
+            const senhaInput = document.getElementById('senha');
+            const senhaButton = document.querySelector('.input-senha button');
+            if (senhaInput.type === 'password') {
+                senhaInput.type = 'text';
+                senhaButton.textContent = '🙈';
+            } else {
+                senhaInput.type = 'password';
+                senhaButton.textContent = '👁️';
+            }
+        }
+
+        // função de exemplo para login com Google
+        function loginComGoogle() {
+            // Aqui seria feita integração real com Firebase ou outro OAuth
+            window.location.href = "https://accounts.google.com/signin";
+        }
+
+        function confirmarSenha() {
+            const nova = document.getElementById('email').value;
+            const confirma = document.getElementById('senha').value;
+
+            if (nova === "" || confirma === "") {
+                alert("Preencha todos os campos.");
+                return;
+            }
+
+            // Esconde o formulário e mostra a mensagem de sucesso
+            document.getElementById('form-container').style.display = "none";
+            document.getElementById('mensagem-sucesso').style.display = "block";
+        }
+    </script>
+</body>
+</html>
+

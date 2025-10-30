@@ -1,0 +1,220 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+}
+
+.header {
+  background-color: #051C6F;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.logo a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo span {
+  color: gold;
+}
+
+.nav .menu {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.5rem;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  background-color: #fff;
+  color: #051C6F;
+  border-radius: 4px;
+}
+
+.menu a.ativado {
+  background-color: #051C6F;
+  color: gold;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.menu .dropdown {
+  position: relative;
+}
+
+.submenu {
+  position: absolute;
+  top: 90%;
+  left: 0;
+  background-color: #051C6F;
+  padding: 1rem;
+  min-width: 220px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+  z-index: 999;
+  flex-direction: column;
+  border-radius: 6px;
+
+  /* Animação inicial */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease, visibility 0s linear 0.3s;
+}
+
+/* Aparecendo */
+.dropdown:hover .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+/* Remove qualquer bolinha */
+.submenu,
+.submenu ul,
+.submenu li {
+  list-style: none;
+}
+
+/* Estilo dos itens */
+.submenu li {
+  margin-bottom: 0.75rem;
+}
+
+.submenu li:last-child {
+  margin-bottom: 0;
+}
+
+.submenu a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.3rem 0;
+  display: block;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hover nos itens */
+.submenu a:hover {
+  background-color: #fff;
+  color: #051C6F;
+}
+
+.seta {
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform 0.3s ease;
+  color: inherit;
+}
+
+.dropdown:hover > a .seta {
+  transform: rotate(180deg);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.actions img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.moeda {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 1rem;
+  margin: 0px -20px;
+}
+
+.dinheiro li{
+  text-decoration: none;
+  font-size: large;
+  font-size: 22px;
+  list-style: none;
+  padding: 10px 10px;
+  margin-right: 10px;
+}
+
+.profile{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+ 
+.search {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: none;
+  width: 600px;
+}
+
+.linha {
+  height: 15px;
+  background-color: yellow;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.obrigado-container {
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  width: 80%;
+  text-align: center;
+  background-color: #ccc;
+  border-radius: 10px;
+  margin: 24px auto;
+}
+
+.obrigado-container h1 {
+  font-size: 2.5rem;
+  color: #051C6F;
+ padding: 100px;
+}
+
+.obrigado-container p {
+  font-size: 1.2rem;
+  color: #333;
+  margin-top: 1rem;
+}
+
+.obrigado-container a {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #051C6F;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
